@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/blood_splat.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Effects/Textures/blood_splat_1.png" id="2_tex1"]
+[ext_resource type="Texture2D" path="res://Effects/Textures/blood_splat_2.png" id="3_tex2"]
+[ext_resource type="Texture2D" path="res://Effects/Textures/blood_splat_3.png" id="4_tex3"]
+[ext_resource type="Texture2D" path="res://Effects/Textures/blood_splat_4.png" id="5_tex4"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_blood"]
+size = Vector2(2, 2)
+
+[sub_resource type="StandardMaterial3D" id="Material_blood"]
+transparency = 1
+albedo_texture = ExtResource("2_tex1")
+roughness = 0.4
+
+[node name="BloodSplat" type="Node3D"]
+script = ExtResource("1_script")
+textures = Array[Texture2D]([ExtResource("2_tex1"), ExtResource("3_tex2"), ExtResource("4_tex3"), ExtResource("5_tex4")])
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+cast_shadow = 0
+material_override = SubResource("Material_blood")
+mesh = SubResource("PlaneMesh_blood")

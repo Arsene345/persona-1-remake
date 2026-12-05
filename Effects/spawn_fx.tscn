@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Effects/Scripts/spawn_fx.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Effects/Textures/soft_circle.png" id="2_soft"]
+[ext_resource type="Texture2D" path="res://Effects/Textures/Shockwave.png" id="3_ring"]
+
+[sub_resource type="Curve" id="Curve_alpha"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_alpha"]
+curve = SubResource("Curve_alpha")
+
+[sub_resource type="ParticleProcessMaterial" id="Process_dust"]
+emission_shape = 1
+emission_sphere_radius = 0.35
+direction = Vector3(0, 1, 0)
+spread = 40.0
+initial_velocity_min = 2.5
+initial_velocity_max = 4.5
+gravity = Vector3(0, -9, 0)
+scale_min = 0.7
+scale_max = 1.3
+color = Color(0.62, 0.52, 0.4, 1)
+alpha_curve = SubResource("CurveTexture_alpha")
+
+[sub_resource type="StandardMaterial3D" id="Material_dust"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_soft")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_dust"]
+size = Vector2(0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="Material_ring"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.55, 1, 0.45, 1)
+albedo_texture = ExtResource("3_ring")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ring"]
+size = Vector2(2, 2)
+
+[node name="SpawnFx" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+material_override = SubResource("Material_dust")
+amount = 26
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.9
+fixed_fps = 60
+process_material = SubResource("Process_dust")
+draw_pass_1 = SubResource("QuadMesh_dust")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+cast_shadow = 0
+material_override = SubResource("Material_ring")
+mesh = SubResource("PlaneMesh_ring")

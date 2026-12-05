@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/kenney_character.tscn" id="2_kenney"]
+[ext_resource type="Material" path="res://Materials/M_Skin_Player.tres" id="3_skin"]
+[ext_resource type="AudioStream" path="res://Effects/Sounds/sfx_player_hurt.tres" id="6_hurt"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
+animation = &"IdleAnims/Root|Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run"]
+animation = &"RunAnims/Root|Run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_start"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_to_run"]
+xfade_time = 0.1
+advance_mode = 2
+advance_condition = &"running"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_to_idle"]
+xfade_time = 0.15
+advance_mode = 2
+advance_condition = &"idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="StateMachine_1"]
+states/Idle/node = SubResource("AnimationNodeAnimation_idle")
+states/Idle/position = Vector2(380, 100)
+states/Run/node = SubResource("AnimationNodeAnimation_run")
+states/Run/position = Vector2(620, 100)
+states/Start/position = Vector2(180, 100)
+transitions = ["Start", "Idle", SubResource("Transition_start"), "Idle", "Run", SubResource("Transition_to_run"), "Run", "Idle", SubResource("Transition_to_idle")]
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+
+[node name="Model" parent="." instance=ExtResource("2_kenney")]
+skin = ExtResource("3_skin")
+
+[node name="AnimationTree" type="AnimationTree" parent="Model"]
+tree_root = SubResource("StateMachine_1")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/idle = true
+parameters/conditions/running = false
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_hurt")

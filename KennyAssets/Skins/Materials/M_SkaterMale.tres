@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://hq632dgvhi5c"]
+
+[ext_resource type="Texture2D" uid="uid://dk28618ue66bd" path="res://KennyAssets/Skins/skaterMaleA.png" id="1_jb0va"]
+
+[resource]
+albedo_texture = ExtResource("1_jb0va")

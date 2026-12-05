@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://KennyAssets/Model/characterMedium.fbx" id="1_model"]
+[ext_resource type="Script" path="res://Scripts/kenney_character.gd" id="2_script"]
+[ext_resource type="AnimationLibrary" path="res://KennyAssets/Animations/IdleAnims.res" id="3_idle"]
+[ext_resource type="AnimationLibrary" path="res://KennyAssets/Animations/RunAnims.res" id="4_run"]
+[ext_resource type="AnimationLibrary" path="res://KennyAssets/Animations/JumpAnims.res" id="5_jump"]
+
+[node name="KenneyCharacter" instance=ExtResource("1_model")]
+script = ExtResource("2_script")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"IdleAnims": ExtResource("3_idle"),
+&"JumpAnims": ExtResource("5_jump"),
+&"RunAnims": ExtResource("4_run")
+}

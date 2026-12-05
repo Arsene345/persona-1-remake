@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://kt5lbfpufhn2"]
+
+[ext_resource type="Texture2D" uid="uid://ctd3bqyww0qnv" path="res://KennyAssets/Skins/humanFemaleA.png" id="1_u0gam"]
+
+[resource]
+albedo_texture = ExtResource("1_u0gam")
