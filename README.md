@@ -3,28 +3,25 @@
 <p align="center"><img src="ReadmeImg/apercu.png" alt="Aperçu du jeu"></p>
 
 L'objectif de ce TD est de passer de la 2D à la 3D, sur un petit jeu d'arène en vue de dessus, jouable sur mobile.
-Le joueur se déplace au joystick, tape l'écran pour frapper les zombies qui le poursuivent, et ramasse les orbes lumineux qu'ils laissent derrière eux pour collecter des points.
+Le joueur se déplace au joystick, tape l'écran pour frapper les zombies qui le poursuivent, et ramasse les orbes lumineux qu'ils laissent derrière eux pour marquer des points.
 
-Vous avez déjà vu en 2D les scènes, les scripts, les collisions, les signaux, l'interface, les tweens et le juice.
-Ici, on ne s'occupe que de **ce qui change en 3D**.
+Les scènes, les scripts, les collisions, les signaux, l'interface, les tweens et le juice ont été vus en 2D : ce TD ne traite que de **ce qui change en 3D**.
 
 ## Structure du TD
 
-Le TD est structuré en 3 boucles d'environ 1 h, avec le même rythme qu'au TD précédent :
+3 boucles d'environ 1 h, sur le même rythme qu'au TD Shoot them up :
 
 | | |
 |---|---|
-| 🎓 **Capsule** | 10 min de présentation au tableau. |
-| 🛠️ **Socle** | Ce que tout le monde doit avoir à la fin de la boucle. |
+| 🎓 **Capsule** | 10 min au tableau. |
+| 🛠️ **Socle** | Ce qu'on doit avoir à la fin de la boucle. |
 | ✨ **Juice pass** | On rend agréable ce qu'on vient de coder. |
-| ✅ **Résultat** | Ce que vous devez voir en lançant le jeu (F5). |
-| 🎯 **Défis bonus** | Facultatifs, pour celles et ceux qui ont fini, de ⭐ à ⭐⭐⭐. Repliés à la fin de chaque boucle. |
+| ✅ **Résultat** | Ce qu'on doit voir en lançant le jeu (F5). |
+| 🎯 **Défis bonus** | Facultatifs, de ⭐ à ⭐⭐⭐. |
 
-> 📌 **Ce qui est noté** : la [carte de juice](#2--carte-de-juice), avant tout. Les défis rapportent des points **en bonus**.
+> 📌 **Ce qui est noté** : la [carte de juice](#2--carte-de-juice). Les défis rapportent des points **en bonus**.
 
-Les indices sont repliés : cliquez sur **💡 Indice** seulement si vous bloquez.
-
-> 🚫 **Pas d'IA générative dans ce TD.** Je suis là pour répondre à vos questions, et la doc Godot (F1 dans l'éditeur, ou Ctrl+clic sur une fonction dans un script), le cours ainsi que vos voisins sont vos alliés.
+Les indices sont repliés, à n'ouvrir qu'en cas de blocage.
 
 > 🔒 **Comme au TD Shoot them up, on type tout** : `var speed: float = 6.0`, `func die() -> void:`, `for i: int in 3:`. Ni variable sans type, ni `:=`.
 
@@ -37,22 +34,22 @@ Les indices sont repliés : cliquez sur **💡 Indice** seulement si vous bloque
 - `Scenes/player.tscn` : le Player, avec son modèle et son `AnimationTree` déjà réglé (idle ↔ run).
 - `Scenes/hud.tscn` : le score, les PV et le **joystick virtuel**.
 - `Scenes/enemy_spawner.tscn` : fait apparaître les ennemis, de plus en plus vite. Il tire au hasard dans sa liste `Enemy Scenes`, qu'il vous reste à remplir.
-- `Scenes/attack_vfx.tscn` : l'effet de l'attaque (particules et zone de collision). Il démarre tout seul et se détruit tout seul.
-- `Effects/spawn_fx.tscn` : l'effet d'apparition d'un ennemi (terre projetée et onde au sol). Il démarre tout seul et se détruit tout seul.
-- `Scenes/blood_splat.tscn` : une tache de sang à poser au sol. Elle choisit une texture au hasard parmi 4, et chaque tache a son propre matériau.
+- `Scenes/attack_vfx.tscn` : l'effet de l'attaque (particules et zone de collision), qui se joue et se détruit tout seul.
+- `Effects/spawn_fx.tscn` : l'effet d'apparition d'un ennemi (terre projetée et onde au sol), qui se joue et se détruit tout seul.
+- `Scenes/blood_splat.tscn` : une tache de sang à poser au sol, avec une texture tirée au hasard parmi 4.
 - `Effects/Sounds/` : les sons.
 
-| Script fourni | Ce que vous en utilisez |
+| Script fourni | Ce qui sert |
 |---|---|
 | `GameManager` (autoload) | `GameManager.add_score(points)`, `GameManager.restart()`, le signal `player_life_changed(life)` |
 | `TouchJoystick` | sa propriété `direction` : un `Vector2` de longueur 0 à 1 (x vers la droite, y vers le bas de l'écran) |
 | `KenneyCharacter` | ses propriétés `mesh` (le `MeshInstance3D` du personnage) et `animation_player` |
 
-## Mise en place (une seule fois)
+## Mise en place
 
 1. Sur la page de ce dépôt, cliquez sur **Use this template > Create a new repository**. Propriétaire : votre compte GitHub. Visibilité : **Private**.
 2. Dans votre nouveau dépôt, **Settings > Collaborators > Add people** : ajoutez `YannickMontes`.
-3. Collez l'adresse de votre dépôt dans le **Google Sheet de la promo** (le lien est donné en cours).
+3. Collez l'adresse de votre dépôt dans le **Google Sheet de la promo** (lien dans le PowerPoint de présentation).
 4. Clonez votre dépôt.
 
 Ouvrez ensuite le projet avec **Godot 4.6**.
@@ -69,20 +66,19 @@ Ouvrez ensuite le projet avec **Godot 4.6**.
 <p align="center"><img src="ReadmeImg/repere_3d.png" alt="Le repère 3D de Godot" width="700"></p>
 
 - `Node3D`, `Camera3D` (perspective, champ de vision), les lumières (`DirectionalLight3D`, ombres), les matériaux (`StandardMaterial3D`).
-- `CharacterBody3D` et `move_and_slide()` : cette fois, on veut que le joueur **bute** contre les murs.
-- Tourner un objet en 3D : `rotation.x`, `rotation.y`, `rotation.z`, en radians.
+- `CharacterBody3D` et `move_and_slide()` : cette fois, le joueur **s'arrête** quand il rencontre un mur.
 
 🛠️ **Socle**
 
 1. Dans `Scenes/main.tscn`, ajoutez :
    - un `DirectionalLight3D`, incliné vers le sol, avec les ombres activées (`Shadow > Enabled`) ;
-   - une `Camera3D` qui voit toute l'arène d'en haut, en biais. À vous de trouver sa position et son inclinaison : l'aperçu de la caméra (case *Preview* en haut de la vue 3D) vous aide ;
+   - une `Camera3D` qui voit toute l'arène d'en haut, en biais. Sa position et son inclinaison sont à trouver : la case *Preview*, en haut de la vue 3D, montre ce que voit la caméra ;
    - une instance de `Scenes/player.tscn`, au centre.
 2. Dans `Scenes/player.tscn`, ajoutez au Player une `CollisionShape3D` en forme de **capsule**, qui entoure le personnage. Remontez-la pour qu'elle ne s'enfonce pas dans le sol.
 3. Attachez un script `Scripts/player.gd` au Player, avec `class_name Player` :
    - une vitesse exportée ;
-   - dans `_physics_process`, lisez la direction au clavier : c'est un `Vector2`, pensé pour l'écran ;
-   - le personnage, lui, se déplace sur le sol, c'est-à-dire dans le plan X / Z du repère. Transformez cette direction en `Vector3`, dont le `y` (la hauteur) reste à 0 ;
+   - dans `_physics_process`, lisez la direction au clavier : c'est un `Vector2`, qui suit l'écran ;
+   - le personnage se déplace sur le sol, dans le plan X / Z. Transformez cette direction en `Vector3`, dont le `y` (la hauteur) reste à 0 ;
    - multipliez-la par la vitesse, donnez le résultat à `velocity` et appelez `move_and_slide()`.
 4. Le joystick : dans le Player, exportez une variable de type `TouchJoystick`, et reliez-la dans `main.tscn` au `Joystick` du HUD. Quand le joystick est touché, sa direction remplace celle du clavier.
 5. Le personnage se tourne vers sa direction de marche : réglez la rotation **autour de Y** du nœud `Model` (et non du Player).
@@ -114,7 +110,7 @@ Le `y` de l'écran ne correspond donc pas au `Y` de la 3D (la hauteur), mais au 
 
 <details><summary>💡 Indice : régler l'AnimationTree</summary>
 
-`animation_tree.set("parameters/conditions/nom", valeur)`. Le chemin exact s'affiche dans l'inspecteur quand vous survolez la condition.
+`animation_tree.set("parameters/conditions/nom", valeur)`. Le chemin exact s'affiche dans l'inspecteur au survol de la condition.
 
 </details>
 
@@ -124,7 +120,7 @@ Le `y` de l'écran ne correspond donc pas au `Y` de la 3D (la hauteur), mais au 
 
 <details><summary>💡 Indice : se rapprocher sans atteindre</summary>
 
-`a.lerp(b, poids)` renvoie un point entre `a` et `b` : `0` donne `a`, `1` donne `b`, `0.5` le milieu. Appliqué à chaque frame avec un petit poids (multiplié par `delta`), on se rapproche de plus en plus lentement.
+`a.lerp(b, poids)` renvoie un point entre `a` et `b` : `0` donne `a`, `1` donne `b`, `0.5` le milieu. Appliqué à chaque frame avec un petit poids (multiplié par `delta`), il rapproche la caméra de sa cible de plus en plus lentement.
 
 </details>
 
@@ -136,7 +132,7 @@ Un `lerp` entre 170° et -170° fait presque un tour complet. `lerp_angle(de, ve
 
 ✅ **Résultat** : le personnage court dans l'arène au clavier et au joystick, regarde là où il va, s'arrête contre les murs, et la caméra le suit en douceur.
 
-<details><summary>🎯 Défis bonus (facultatifs)</summary>
+<details><summary>🎯 Défis bonus</summary>
 
 - ⭐ Changez la tenue du personnage.
 
@@ -225,14 +221,14 @@ Comme l'accélération du vaisseau au TD Shoot them up : une variable `knockback
 
 ✅ **Résultat** : des zombies sortent du sol et poursuivent le joueur. Au contact, le joueur clignote en blanc, recule et perd un PV. À 0 PV, la partie recommence.
 
-<details><summary>🎯 Défis bonus (facultatifs)</summary>
+<details><summary>🎯 Défis bonus</summary>
 
 - ⭐ Tous les ennemis ne courent pas à la même vitesse.
 - ⭐⭐ Les ennemis arrivent par vagues : une pause, puis plusieurs d'un coup.
 
   <details><summary>💡 Indice</summary>
 
-  Le spawner est un script comme un autre : vous pouvez le modifier. Une vague, c'est une boucle `for`.
+  Le spawner est un script comme un autre, modifiable. Une vague, c'est une boucle `for`.
 
   </details>
 
@@ -318,13 +314,13 @@ Comme l'accélération du vaisseau au TD Shoot them up : une variable `knockback
 
 <details><summary>💡 Indice : flotter</summary>
 
-`sin(temps)` oscille entre -1 et 1. Faites flotter un nœud enfant de l'orbe, pas l'orbe elle-même : sa zone de collision ne doit pas bouger.
+`sin(temps)` oscille entre -1 et 1. Faites flotter un nœud enfant de l'orbe, pas l'orbe lui-même : sa zone de collision ne doit pas bouger.
 
 </details>
 
 ✅ **Résultat** : un tap fait exploser l'impact au sol et tue les zombies de la zone. Ils basculent, laissent une tache de sang qui s'efface au bout de quelques secondes, et un orbe lumineux. L'orbe vient vers le joueur quand il s'en approche, et le score augmente au contact.
 
-<details><summary>🎯 Défis bonus (facultatifs)</summary>
+<details><summary>🎯 Défis bonus</summary>
 
 - ⭐ Installez le jeu sur votre téléphone (voir la 1.6 du TD Shoot them up), en paysage.
 - ⭐⭐ Un second type d'ennemi, plus gros, plus lent, avec une autre tenue, qu'il faut frapper deux fois. Il apparaît moins souvent que le zombie de base.
@@ -332,7 +328,7 @@ Comme l'accélération du vaisseau au TD Shoot them up : une variable `knockback
   <details><summary>💡 Indice</summary>
 
   - Les PV sont déjà dans `Enemy` : pas besoin de nouveau script.
-  - Pour le visuel, clic droit sur `enemy.tscn` > *New Inherited Scene* : la scène héritée garde le script et tous les nœuds, vous ne changez que ce qui diffère.
+  - Pour le visuel, clic droit sur `enemy.tscn` > *New Inherited Scene* : la scène héritée garde le script et tous les nœuds, on ne change que ce qui diffère.
   - Le spawner tire au hasard dans sa liste : une scène présente deux fois sort deux fois plus souvent.
 
   </details>
@@ -346,7 +342,7 @@ Comme l'accélération du vaisseau au TD Shoot them up : une variable `knockback
 
 # 2. ✨ Carte de juice
 
-Cochez ce que vous avez fait. Les effets « Libre » sont à inventer.
+L'effet « Libre » est à inventer.
 
 <div align="center">
 
@@ -373,5 +369,5 @@ Cochez ce que vous avez fait. Les effets « Libre » sont à inventer.
 # 3. 📋 Votre rendu (à compléter dans ce README)
 
 - **Nom / Prénom** : …
-- **Ma carte de juice** : dans la colonne **Fait** de la [carte de juice](#2--carte-de-juice), mettez ✅ si vous l'avez fait, ❌ sinon. Pour chaque ✅, indiquez ici où (script, fonction).
-- **Mes défis bonus** : lesquels, et où.
+- **Ma carte de juice** : dans la colonne **Fait** de la [carte de juice](#2--carte-de-juice), mettez ✅ si vous l'avez fait, ❌ sinon.
+- **Mes défis bonus** : lesquels.
