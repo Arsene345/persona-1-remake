@@ -1,9 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cplcdexumls3a"]
 
+[ext_resource type="Texture2D" uid="uid://bnh2ya4xn157f" path="res://Materials/vergil-mewing-v0-yb8u9u5ek9ad1.png" id="1_6bp64"]
 [ext_resource type="PackedScene" path="res://Scenes/enemy_spawner.tscn" id="2_spawner"]
+[ext_resource type="PackedScene" uid="uid://da4rfbwbralbb" path="res://Scenes/player.tscn" id="3_21xkr"]
+[ext_resource type="Script" uid="uid://c5u8wtemf6luu" path="res://Scripts/player.gd" id="4_6bp64"]
 [ext_resource type="PackedScene" path="res://Scenes/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://Scenes/attack_vfx.tscn" id="6_hptm8"]
 [ext_resource type="Material" path="res://Materials/M_Wall.tres" id="6_wall"]
-[ext_resource type="Material" path="res://Materials/M_Ground.tres" id="7_ground"]
+[ext_resource type="PackedScene" uid="uid://rivhes4ox14l" path="res://Scenes/enemy.tscn" id="6_ynf5e"]
+[ext_resource type="Material" uid="uid://cydel1l3csk0j" path="res://Materials/M_Ground.tres" id="7_ground"]
+[ext_resource type="Script" uid="uid://bwcr8dg8hrcga" path="res://Scripts/camera_3d.gd" id="8_344ge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_1"]
 sky_top_color = Color(0.35, 0.38, 0.45, 1)
@@ -22,6 +28,13 @@ ambient_light_color = Color(0.75, 0.72, 0.7, 1)
 ambient_light_energy = 0.5
 tonemap_mode = 2
 glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_energy = 2.33
+fog_density = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_344ge"]
+albedo_texture = ExtResource("1_6bp64")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1"]
 size = Vector2(100, 100)
@@ -52,56 +65,74 @@ size = Vector3(1, 1, 16)
 [sub_resource type="BoxMesh" id="WallMesh_3"]
 size = Vector3(1, 1, 16)
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=2074419557]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2053361533]
 environment = SubResource("Environment_1")
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1379219835]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=1500599534]
+material_override = SubResource("StandardMaterial3D_344ge")
 mesh = SubResource("PlaneMesh_1")
 surface_material_override/0 = ExtResource("7_ground")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1982606726]
 shape = SubResource("WorldBoundary_1")
 
-[node name="Walls" type="StaticBody3D" parent="."]
+[node name="Walls" type="StaticBody3D" parent="." unique_id=1462677629]
 collision_mask = 0
 
-[node name="WallNorth" type="CollisionShape3D" parent="Walls"]
+[node name="WallNorth" type="CollisionShape3D" parent="Walls" unique_id=1491651562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -8.5)
 shape = SubResource("WallShape_0")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallNorth"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallNorth" unique_id=2004545298]
 mesh = SubResource("WallMesh_0")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="WallSouth" type="CollisionShape3D" parent="Walls"]
+[node name="WallSouth" type="CollisionShape3D" parent="Walls" unique_id=1450376372]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 8.5)
 shape = SubResource("WallShape_1")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallSouth"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallSouth" unique_id=1035326467]
 mesh = SubResource("WallMesh_1")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="WallWest" type="CollisionShape3D" parent="Walls"]
+[node name="WallWest" type="CollisionShape3D" parent="Walls" unique_id=382552480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0.5, 0)
 shape = SubResource("WallShape_2")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallWest"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallWest" unique_id=139705730]
 mesh = SubResource("WallMesh_2")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="WallEast" type="CollisionShape3D" parent="Walls"]
+[node name="WallEast" type="CollisionShape3D" parent="Walls" unique_id=31634027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0.5, 0)
 shape = SubResource("WallShape_3")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallEast"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallEast" unique_id=628097571]
 mesh = SubResource("WallMesh_3")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="EnemySpawner" parent="." instance=ExtResource("2_spawner")]
+[node name="Player" parent="." unique_id=1691487818 instance=ExtResource("3_21xkr")]
+transform = Transform3D(0.9992946, 0, 0.03755562, 0, 1, 0, -0.03755562, 0, 0.9992946, 0, 0, -6.2503843)
+script = ExtResource("4_6bp64")
+attack_vfx = ExtResource("6_hptm8")
 
-[node name="HUD" parent="." instance=ExtResource("4_hud")]
+[node name="EnemySpawner2" parent="." unique_id=1502392980 instance=ExtResource("2_spawner")]
+enemy_scenes = Array[PackedScene]([ExtResource("6_ynf5e")])
+start_interval = 1.0
+min_interval = 0.2
+
+[node name="HUD" parent="." unique_id=1683465154 instance=ExtResource("4_hud")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=977849100 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 0.59035844, 0.80714124, 0, -0.80714124, 0.5903584, 2.9802322e-08, 8.325054, 1.5280871)
+script = ExtResource("8_344ge")
+player = NodePath("../Player")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=837058645]
+transform = Transform3D(1, 0, 0, 0, -0.0061919736, 0.99998087, 0, -0.99998087, -0.0061919736, 0, 43.71199, 0)
+light_color = Color(0.94132763, 0, 1.1903317, 1)

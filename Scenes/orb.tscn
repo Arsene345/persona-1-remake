@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bgqxcw08o8ru3"]
+
+[ext_resource type="Texture2D" uid="uid://djv31k8pbo0ny" path="res://KennyAssets/Skins/Wii - Shrek Forever After - Playable Characters - Shrek.png" id="1_caui3"]
+[ext_resource type="Script" uid="uid://dpn3sgi8mk0c" path="res://Scripts/orb.gd" id="1_ryljl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xy7w3"]
+albedo_texture = ExtResource("1_caui3")
+
+[sub_resource type="SphereMesh" id="SphereMesh_lysp3"]
+material = SubResource("StandardMaterial3D_xy7w3")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_splcb"]
+
+[node name="orb" type="Area3D" unique_id=810693881]
+collision_layer = 14
+collision_mask = 7
+script = ExtResource("1_ryljl")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=260429376]
+light_color = Color(0.93333334, 0.047058824, 0, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1450127824]
+mesh = SubResource("SphereMesh_lysp3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1306767147]
+shape = SubResource("SphereShape3D_splcb")
